@@ -68,6 +68,14 @@ init kuki.json for a new package
 kuki --init
 ```
 
+#### pack
+
+pack source codes into a `tgz` file
+
+```bash
+kuki --pack
+```
+
 #### publish
 
 publish current package to the registry
@@ -96,6 +104,16 @@ install a package to the local repo
 kuki -i dummy
 # or
 kuki --install dummy@0.0.1
+```
+
+#### global
+
+global mode, work with install
+
+```bash
+kuki -g -i dummy
+# or
+kuki --global --install dummy@0.0.1
 ```
 
 #### uninstall
