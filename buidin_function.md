@@ -63,8 +63,6 @@ Command line options library
 | .cli.Timestamps | name: sym, defaultValue: timestamps, description: string   |             | timestamps type arg option  |
 | .cli.Symbols    | name: sym, defaultValue: syms, description: string         |             | syms type arg option        |
 
-## lo
-
 ## log
 
 Log library
