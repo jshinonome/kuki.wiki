@@ -1,38 +1,60 @@
 ## ktrl
 
-### Command Options
-
 K conTRoL CLI
 
-### Profile Locations
+### Configuration
+
+#### Types
+
+- [name].profile.json
+  - envPath: environment file to be sourced before starting the process
+  - binary: full path or short cut
+  - binaryType: q, k, k9
+  - binaryHome: QHOME path for q
+  - licenseDir: QLIC for q
+- [name].process.json
+  - package: name
+  - version: version
+  - file: entry file
+  - dbPath: hdb path to be loaded before loading the entry file
+  - args: arguments for the process
+
+#### Profile Locations
 
 - :construction: mongodb: stored in MongoDB
 - global: `[KUKIPATH]/_profile`
 - workspace: `[WORKSPACE]/profile`
 
-#### Init ktrl Profile
+#### Process Locations
 
-init a profile `profile_name.ktrl.json`
+- :construction: mongodb: stored in MongoDB
+- global: `[KUKIPATH]/_process`
+- workspace: `[WORKSPACE]/process`
 
-`ktrl -init [-global|mongodb] profile_name`
+### Command Options
 
-- :construction: with `-mongodb`, ktrl initializes a profile in MongoDB
-- with `-global`, ktrl initializes a profile in global profile directory
-- without `-global|mongodb`, ktrl initializes a profile in workspace profile directory:
+#### config
 
-#### Start Process Using ktrl Profile
+Create or update a profile `profile_name.profile.json`
 
-`ktrl -profile [-global|mongodb] profile_name`
+`ktrl --config [--global] --profile profile_name`
 
-- :construction: with `-mongodb`, ktrl uses a profile in MongoDB
-- with `-global`, ktrl uses a profile in global profile directory
-- without `-global|mongodb`, ktrl uses a profile as following priorities:
-  - workspace profile directory
-  - global profile directory
-  - MongoDB
+Create or update a process `process_name.process.json`
 
-#### Config ktrl
+`ktrl --config [--global] --process process_name`
 
-`ktrl -config`
+#### list
 
-Config MongoDB connection details, configuration file path `[KUKIPATH]/_config/ktrlrc.json`
+list profiles
+
+`ktrl --list [--global] profile`
+
+list processes
+
+`ktrl --list [--global] process`
+
+#### start
+
+start an instance uses specified profile name and specified process name
+
+`ktrl [--global] --profile profile_name --process process_name`

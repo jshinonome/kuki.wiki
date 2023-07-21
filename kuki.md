@@ -4,6 +4,8 @@ K Ultimate pacKage Installer
 
 ### Environment Configuration
 
+### Command Options
+
 #### Global
 
 - default kuki path `$HOME/kuki`, use environment variable `KUKIPATH` to overwrite the path
