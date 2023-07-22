@@ -199,11 +199,11 @@ file (): main.q
 Is this OK? (YES/no)
 ```
 
-:information_source: local process configuration doesn't require `package` and `version`
+:notebook: local process configuration doesn't require `package` and `version`
 
 ### Start PROD Process
 
-1. install a package in global mode
+1. from **any** folder, install a package in global mode
 
 ```bash
 kuki --global --install lodash
