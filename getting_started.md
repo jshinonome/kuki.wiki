@@ -118,14 +118,6 @@ Is this OK? (yes/no) yes
 kuki --publish
 ```
 
-### Unpublish Package
-
-from any directory, unpublish a package with a version
-
-```
-kuki --unpublish first-package@0.0.1
-```
-
 ### Install Dependency Package
 
 1. go to first-package directory, and install `lodash`
