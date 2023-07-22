@@ -88,6 +88,20 @@ kuki -p
 kuki --publish
 ```
 
+#### unpublish
+
+unpublish all version from the registry
+
+```bash
+kuki --unpublish dummy
+```
+
+unpublish a version from the registry
+
+```bash
+kuki --unpublish dummy@0.0.1
+```
+
 #### download
 
 download a package from the registry
