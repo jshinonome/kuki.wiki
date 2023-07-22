@@ -69,6 +69,7 @@ package name: (first-package)
 description: my first package
 author: Saitama
 git repository: https://github.com/saitama/first-package
+package type: (q)
 2023-07-20 23:19:08 INFO: About to write to kuki.json
 2023-07-20 23:19:08 INFO:
 {
@@ -77,6 +78,7 @@ git repository: https://github.com/saitama/first-package
   "description": "my first package",
   "author": "Saitama",
   "git": "https://github.com/saitama/first-package",
+  "type": "q",
   "dependencies": {}
 }
 Is this OK? (YES/no)
@@ -114,4 +116,153 @@ Is this OK? (yes/no) yes
 
 ```
 kuki --publish
+```
+
+### Install Dependency Package
+
+1. go to first-package directory, and install `lodash`
+
+```bash
+kuki --install lodash
+```
+
+2. confirm that `lodash` shows up in `dependencies` of `kuki.json`
+
+3. import `lodash`, create `main.q` in src folder
+
+```q
+import {"lodash/lodash.q"};
+```
+
+:warning: `import` is only loaded when starting the process with ktrl
+
+### Create Test File
+
+1. go to first-package directory and create a test file, `main.test.q`
+
+```q
+.kest.Test["is Saturday";{
+  0=mod[.z.D;7]
+ }];
+
+```
+
+2. run the test with `kest`, refer to [kest](./kest.md) for all features.
+
+```bash
+kest
+```
+
+### Start DEV Process
+
+1. go to first-package directory, create a local profile, refer to [ktrl](./ktrl.md) for details
+
+```bash
+ktrl --config --profile q4.0
+```
+
+```
+binary (q):
+binaryHome ():
+binaryType (q):
+envPath ():
+licenseDir ():
+2023-07-22 13:58:42 INFO: About to write to ktrl/profile/q4.0.profile.json
+2023-07-22 13:58:42 INFO:
+{
+  "envPath": "",
+  "binary": "q",
+  "binaryType": "q",
+  "binaryHome": "",
+  "licenseDir": ""
+}
+Is this OK? (YES/no)
+```
+
+2. create a local process, no need src for the `file`
+
+```bash
+ktrl --config --profile main
+```
+
+```
+args ([]):
+dbPath ():
+file (): main.q
+2023-07-22 14:32:27 INFO: About to write to ktrl/process/main.process.json
+2023-07-22 14:32:27 INFO:
+{
+  "file": "lodash.q",
+  "dbPath": "",
+  "args": []
+}
+Is this OK? (YES/no)
+```
+
+:information_source: local process configuration doesn't require `package` and `version`
+
+### Start PROD Process
+
+1. install a package in global mode
+
+```bash
+kuki --global --install lodash
+```
+
+2. create a global profile
+
+```bash
+ktrl --global --config --profile q4.0
+```
+
+```
+binary (q):
+binaryHome ():
+binaryType (q):
+envPath ():
+licenseDir ():
+2023-07-22 14:43:36 INFO: About to write to /home/jshinonome/kuki/_profile/q4.0.profile.json
+2023-07-22 14:43:36 INFO:
+{
+  "envPath": "",
+  "binary": "q",
+  "binaryType": "q",
+  "binaryHome": "",
+  "licenseDir": ""
+}
+Is this OK? (YES/no)
+```
+
+3. create a global process
+
+```bash
+ktrl --global --config --process lodash
+```
+
+```
+args ([]): -g 1 -q
+dbPath ():
+file (): lodash.q
+package (): lodash
+version (): 0.0.2
+2023-07-22 14:51:53 INFO: About to write to /home/jshinonome/kuki/_process/lodash.process.json
+2023-07-22 14:51:53 INFO:
+{
+  "package": "lodash",
+  "version": "0.0.2",
+  "file": "lodash.q",
+  "dbPath": "",
+  "args": [
+    "-g",
+    "1",
+    "-q"
+  ]
+}
+Is this OK? (YES/no)
+```
+
+4. start the process
+
+```bash
+ktrl --start --global --profile q4.0 --process lodash
 ```
