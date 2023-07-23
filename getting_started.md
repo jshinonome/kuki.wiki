@@ -153,6 +153,8 @@ import {"lodash/lodash.q"};
 kest
 ```
 
+:warning: if the binary is different from q, run `kest -init` to initialize a `kest.json` to configure binary name etc.
+
 ### Start DEV Process
 
 1. go to first-package directory, create a local profile, refer to [ktrl](./ktrl.md) for details
@@ -200,6 +202,12 @@ Is this OK? (YES/no)
 ```
 
 :notebook: local process configuration doesn't require `package` and `version`
+
+3. start an instance using created profile and process configurations
+
+```bash
+ktrl --start --profile q4.0 --process main
+```
 
 ### Start PROD Process
 

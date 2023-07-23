@@ -10,6 +10,8 @@ kest finds test files match pattern `*.test.q` in `test` folder
 
 ### Command Options
 
+:warning: `kest` use single hyphen `-` not double hyphen `--` for command options
+
 #### help
 
 print command options help of `kest`
