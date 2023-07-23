@@ -30,27 +30,6 @@ pip install -r requirements.txt
 make install
 ```
 
-### Package Structure
-
-```
-.
-├── kuki_index.json - updated by "kuki [install|uninstall]"
-├── kuki.json       - initialized by "kuki init"
-├── README.md       - initialized by "kuki init"
-├── cfg             - configuration directory
-├── src             - source code directory
-└── test            - test code directory
-```
-
-### Default Publish Glob Patterns
-
-- `kuki.json`
-- `README.md`
-- `cfg/*`
-- `src/*`
-
-use `.kukiinclude` to specified extra patterns for publishing
-
 ### Publish First Package
 
 1. make a package directory
@@ -60,7 +39,7 @@ mkdir first-package
 cd first-package
 ```
 
-2. initialize kuki package, input package name, description, author and git repo url
+2. initialize kuki package, input package name, description, author, git repo url and package type
 
 ```
 kuki --init
@@ -82,8 +61,11 @@ package type: (q)
   "dependencies": {}
 }
 Is this OK? (YES/no)
+```
 
-# the following files and directory will be added
+3. the following files and directory are automatically generated
+
+```
 tree
 .
 ├── kuki.json
@@ -92,14 +74,14 @@ tree
 
 ```
 
-3. create a source file in `src` directory
+4. create a source file in `src` directory
 
 ```bash
 cat > src/util.q
 .firstPackage:"hello kuki!";
 ```
 
-4. create an account for publishing package
+5. create an account for publishing package
 
 ```
 kuki --adduser
@@ -118,6 +100,27 @@ Is this OK? (yes/no) yes
 kuki --publish
 ```
 
+#### Typical Package Structure
+
+```
+.
+├── kuki_index.json - updated by "kuki [install|uninstall]"
+├── kuki.json       - initialized by "kuki init"
+├── README.md       - initialized by "kuki init"
+├── cfg             - configuration directory
+├── src             - source code directory
+└── test            - test code directory
+```
+
+#### Default Publish Glob Patterns
+
+- `kuki.json`
+- `README.md`
+- `cfg/*`
+- `src/*`
+
+use `.kukiinclude` to specified extra patterns for publishing
+
 ### Install Dependency Package
 
 1. go to first-package directory, and install `lodash`
@@ -134,7 +137,11 @@ kuki --install lodash
 import {"lodash/lodash.q"};
 ```
 
-:warning: `import` is only loaded when starting the process with ktrl
+:warning: about `import`
+
+- `import` is only loaded when starting the process with `ktrl`
+- path starts with `./` or `../` is relatively from the file
+- path starts with alphabet is from `$HOME/kuki` or `$KUKIPATH`
 
 ### Create Test File
 
@@ -153,7 +160,7 @@ import {"lodash/lodash.q"};
 kest
 ```
 
-:warning: if the binary is different from q, run `kest -init` to initialize a `kest.json` to configure binary name etc.
+:warning: if the binary name is different from `q`, run `kest -init` to initialize a `kest.json` to configure binary name etc.
 
 ### Start DEV Process
 

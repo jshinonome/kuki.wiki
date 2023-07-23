@@ -58,3 +58,44 @@ list processes
 start an instance uses specified profile name and specified process name
 
 `ktrl [--global] --profile profile_name --process process_name`
+
+### Default
+
+#### Profile
+
+```
+{
+  "envPath": "",
+  "binary": "q",
+  "binaryType": "q",
+  "binaryHome": "",
+  "licenseDir": "",
+}
+```
+
+#### Process
+
+```
+{
+  "package": "",
+  "version": "",
+  "file": "",
+  "dbPath": "",
+  "args": [],
+  "console_size": [25, 80],
+  "error_traps": "none",
+  "garbage_collection": "deferred",
+  "memory_limit": 0,
+  "offset_time": 0,
+  "port": 31800,
+  "precision": 7,
+  "quiet": False,
+  "threads": 0,
+  "timeout": 0,
+  "timer_period": 0,
+  "disable_system_cmd": 0,
+  "replicate": "",
+  "tls": "plain",
+  "blocked": False,
+}
+```
