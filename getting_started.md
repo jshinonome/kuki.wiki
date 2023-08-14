@@ -81,17 +81,14 @@ cat > src/util.q
 .firstPackage:"hello kuki!";
 ```
 
-5. create an account for publishing package
+5. create an account for publishing package from the sign up web page, and verify your email address
 
 ```
 kuki --adduser
 
-Username: Saitama
-Password:
-Confirm password:
-Email: saitama@gmail.com
-2023-07-20 23:24:56 INFO: About to register 'Saitama' with 'some'
-Is this OK? (yes/no) yes
+2023-08-14 10:04:19 INFO: Create your account at:
+2023-08-14 10:04:19 INFO: https://kuki.auth.ap-southeast-2.amazoncognito.com/signup?client_id=6r51ebpp6o14ecqsv8mvn2o160&response_type=code&scope=aws.cognito.signin.user.admin&redirect_uri=https%3A%2F%2Fkuki.ninja
+Press ENTER to open in the browser
 ```
 
 5. publish first-package
