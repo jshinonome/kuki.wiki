@@ -4,7 +4,7 @@
 
 System Requirements:
 
-- macOS, Linux
+- macOS >=13, Linux
 - Python >= 3.7
 - make >= 4.3 (manual installation required)
 

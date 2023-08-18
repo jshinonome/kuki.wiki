@@ -25,7 +25,7 @@ Password: ghp_***
 
 ### Create a Private kuki Package
 
-:warning: Must the github acocunt name as the scope prefix(@github_name)
+:warning: Must use the github acocunt name as the scope prefix(@github-name)
 
 ```
 kuki --init

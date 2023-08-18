@@ -57,7 +57,7 @@ list processes
 
 start an instance uses specified profile name and specified process name
 
-`ktrl [--global] --profile profile_name --process process_name`
+`ktrl --start [--global] --profile profile_name --process process_name`
 
 ### Default
 
