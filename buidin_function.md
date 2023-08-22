@@ -7,24 +7,11 @@ use **curly brackets {}** for importing packages or source code relatively
 Only works in source code file. It doesn't work interactively, as it doesn't know which file imports runs. (vscode plugin may be updated support import source code from relative directory)
 
 ```q
-import {"./util"};
-import {"../lib/calc"};
-```
-
-or
-
-```q
 import {"./util.q"};
 import {"../lib/calc.q"};
 ```
 
 ### Absolute Import
-
-```q
-import {"lodash/lo"};
-```
-
-or
 
 ```q
 import {"lodash/lo.q"};
