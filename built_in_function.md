@@ -21,34 +21,34 @@ import {"lodash/lo.q"};
 
 Command line options library
 
-| function          | arg                                                        | return type | description                 |
-| ----------------- | ---------------------------------------------------------- | ----------- | --------------------------- |
-| `.cli.SetName`    | string                                                     |             | command line name, for help |
-| `.cli.Parse`      |                                                            | dict        |                             |
-| `.cli.Selection`  | name: sym, selections: any list, description: string       |             | selection type arg option   |
-| `.cli.String`     | name: sym, defaultValue: char\|string, description: string |             | string type arg option      |
-| `.cli.Boolean`    | name: sym, defaultValue: bool, description: string         |             | bool type arg option        |
-| `.cli.Float`      | name: sym, defaultValue: float, description: string        |             | float type arg option       |
-| `.cli.Long`       | name: sym, defaultValue: long, description: string         |             | long type arg option        |
-| `.cli.Int`        | name: sym, defaultValue: int, description: string          |             | int type arg option         |
-| `.cli.Date`       | name: sym, defaultValue: date, description: string         |             | date type arg option        |
-| `.cli.Datetime`   | name: sym, defaultValue: datetime, description: string     |             | datetime type arg option    |
-| `.cli.Minute`     | name: sym, defaultValue: minute, description: string       |             | minute type arg option      |
-| `.cli.Second`     | name: sym, defaultValue: second, description: string       |             | second type arg option      |
-| `.cli.Time`       | name: sym, defaultValue: time, description: string         |             | time type arg option        |
-| `.cli.Timestamp`  | name: sym, defaultValue: timestamp, description: string    |             | timestamp type arg option   |
-| `.cli.Symbol`     | name: sym, defaultValue: sym, description: string          |             | sym type arg option         |
-| `.cli.Booleans`   | name: sym, defaultValue: bools, description: string        |             | bools type arg option       |
-| `.cli.Floats`     | name: sym, defaultValue: floats, description: string       |             | floats type arg option      |
-| `.cli.Longs`      | name: sym, defaultValue: longs, description: string        |             | longs type arg option       |
-| `.cli.Ints`       | name: sym, defaultValue: ints, description: string         |             | ints type arg option        |
-| `.cli.Dates`      | name: sym, defaultValue: dates, description: string        |             | dates type arg option       |
-| `.cli.Datetimes`  | name: sym, defaultValue: datetimes, description: string    |             | datetimes type arg option   |
-| `.cli.Minutes`    | name: sym, defaultValue: minutes, description: string      |             | minutes type arg option     |
-| `.cli.Seconds`    | name: sym, defaultValue: seconds, description: string      |             | seconds type arg option     |
-| `.cli.Times`      | name: sym, defaultValue: times, description: string        |             | times type arg option       |
-| `.cli.Timestamps` | name: sym, defaultValue: timestamps, description: string   |             | timestamps type arg option  |
-| `.cli.Symbols`    | name: sym, defaultValue: syms, description: string         |             | syms type arg option        |
+| function          | arg                                                            | return type | description                 |
+| ----------------- | -------------------------------------------------------------- | ----------- | --------------------------- |
+| `.cli.SetName`    | string                                                         |             | command line name, for help |
+| `.cli.Parse`      |                                                                | dict        |                             |
+| `.cli.Selection`  | name: sym<br>selections: any list<br>description: string       |             | selection type arg option   |
+| `.cli.String`     | name: sym<br>defaultValue: char\|string<br>description: string |             | string type arg option      |
+| `.cli.Boolean`    | name: sym<br>defaultValue: bool<br>description: string         |             | bool type arg option        |
+| `.cli.Float`      | name: sym<br>defaultValue: float<br>description: string        |             | float type arg option       |
+| `.cli.Long`       | name: sym<br>defaultValue: long<br>description: string         |             | long type arg option        |
+| `.cli.Int`        | name: sym<br>defaultValue: int<br>description: string          |             | int type arg option         |
+| `.cli.Date`       | name: sym<br>defaultValue: date<br>description: string         |             | date type arg option        |
+| `.cli.Datetime`   | name: sym<br>defaultValue: datetime<br>description: string     |             | datetime type arg option    |
+| `.cli.Minute`     | name: sym<br>defaultValue: minute<br>description: string       |             | minute type arg option      |
+| `.cli.Second`     | name: sym<br>defaultValue: second<br>description: string       |             | second type arg option      |
+| `.cli.Time`       | name: sym<br>defaultValue: time<br>description: string         |             | time type arg option        |
+| `.cli.Timestamp`  | name: sym<br>defaultValue: timestamp<br>description: string    |             | timestamp type arg option   |
+| `.cli.Symbol`     | name: sym<br>defaultValue: sym<br>description: string          |             | sym type arg option         |
+| `.cli.Booleans`   | name: sym<br>defaultValue: bools<br>description: string        |             | bools type arg option       |
+| `.cli.Floats`     | name: sym<br>defaultValue: floats<br>description: string       |             | floats type arg option      |
+| `.cli.Longs`      | name: sym<br>defaultValue: longs<br>description: string        |             | longs type arg option       |
+| `.cli.Ints`       | name: sym<br>defaultValue: ints<br>description: string         |             | ints type arg option        |
+| `.cli.Dates`      | name: sym<br>defaultValue: dates<br>description: string        |             | dates type arg option       |
+| `.cli.Datetimes`  | name: sym<br>defaultValue: datetimes<br>description: string    |             | datetimes type arg option   |
+| `.cli.Minutes`    | name: sym<br>defaultValue: minutes<br>description: string      |             | minutes type arg option     |
+| `.cli.Seconds`    | name: sym<br>defaultValue: seconds<br>description: string      |             | seconds type arg option     |
+| `.cli.Times`      | name: sym<br>defaultValue: times<br>description: string        |             | times type arg option       |
+| `.cli.Timestamps` | name: sym<br>defaultValue: timestamps<br>description: string   |             | timestamps type arg option  |
+| `.cli.Symbols`    | name: sym<br>defaultValue: syms<br>description: string         |             | syms type arg option        |
 
 ## log
 
@@ -72,18 +72,42 @@ Log library
 
 Path library, sym path starts with `:`
 
-| function                | arg                                        | return type | description                         |
-| ----------------------- | ------------------------------------------ | ----------- | ----------------------------------- |
-| `.path.ToHsym`          | path: string\|sym                          | sym path    |                                     |
-| `.path.ToString`        | path: string\|sym                          | string      |                                     |
-| `.path.IsDir`           | path: string\|sym                          | boolean     |                                     |
-| `.path.IsFile`          | path: string\|sym                          | boolean     |                                     |
-| `.path.Exists`          | path: string\|sym                          | boolean     |                                     |
-| `.path.Remove`          | path: string\|sym                          | boolean     | support removing file only          |
-| `.path.Walk`            | path: string\|sym                          | table       |                                     |
-| `.path.Glob`            | path: string\|sym, pattern: string         | table       | support q pattern only              |
-| `.path.Home`            |                                            | sym path    |                                     |
-| `.path.Cwd`             |                                            | sym path    |                                     |
-| `.path.GetRealPath`     | path: string\|sym                          | sym path    | use Linux command `realpath`        |
-| `.path.JoinPath`        | path: string\|sym, subPaths: strings\|syms | sym path    |                                     |
-| `.path.GetRelativePath` | pathFunc: function                         | sym path    | pathFunc format `{"relative/path"}` |
+| function                | arg                                          | return type | description                         |
+| ----------------------- | -------------------------------------------- | ----------- | ----------------------------------- |
+| `.path.ToHsym`          | path: string\|sym                            | sym path    |                                     |
+| `.path.ToString`        | path: string\|sym                            | string      |                                     |
+| `.path.IsDir`           | path: string\|sym                            | boolean     |                                     |
+| `.path.IsFile`          | path: string\|sym                            | boolean     |                                     |
+| `.path.Exists`          | path: string\|sym                            | boolean     |                                     |
+| `.path.Remove`          | path: string\|sym                            | boolean     | support removing file only          |
+| `.path.Walk`            | path: string\|sym                            | table       |                                     |
+| `.path.Glob`            | path: string\|sym<br>pattern: string         | table       | support q pattern only              |
+| `.path.Home`            |                                              | sym path    |                                     |
+| `.path.Cwd`             |                                              | sym path    |                                     |
+| `.path.GetRealPath`     | path: string\|sym                            | sym path    | use Linux command `realpath`        |
+| `.path.JoinPath`        | path: string\|sym<br>subPaths: strings\|syms | sym path    |                                     |
+| `.path.GetRelativePath` | pathFunc: function                           | sym path    | pathFunc format `{"relative/path"}` |
+
+## timer
+
+Timer Library
+
+| function                           | arg                                                                                                                             | return type               | description                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | -------------------------- |
+| .timer.SetInterval                 | ms: millisecond                                                                                                                 |                           | set timer interval         |
+| .timer.Milliseconds                |                                                                                                                                 | 1 millisecond as timespan |                            |
+| .timer.Second                      |                                                                                                                                 | 1 second as timespan      |                            |
+| .timer.Minute                      |                                                                                                                                 | 1 minute as timespan      |                            |
+| .timer.Hour                        |                                                                                                                                 | 1 hour as timespan        |                            |
+| .timer.Day                         |                                                                                                                                 | 1 day as timespan         |                            |
+| .timer.AddJob                      | functionCall: general list or string<br>startTime: timestamp<br>endTime: timestamp<br>interval: timespan<br>description: string |                           | add a job                  |
+| .timer.AddJobAtTime                | functionCall: general list or string<br>startTime: timestamp<br>description: string                                             |                           | add a job at time          |
+| .timer.GetJobs                     |                                                                                                                                 | jobs as a table           | get all jobs               |
+| .timer.GetJobsByDescription        | pattern: string                                                                                                                 | jobs as a table           | get jobs by pattern        |
+| .timer.ActivateJobs                | jobId: long                                                                                                                     |                           | activate jobs by id        |
+| .timer.DeactivateJobs              | jobId: long                                                                                                                     |                           | deactivate jobs by id      |
+| .timer.ActivateJobsByDescription   | pattern: string                                                                                                                 |                           | activate jobs by pattern   |
+| .timer.DeactivateJobsByDescription | pattern: string                                                                                                                 |                           | deactivate jobs by pattern |
+| .timer.Start                       |                                                                                                                                 |                           | start timer                |
+| .timer.Stop                        |                                                                                                                                 |                           | stop timer                 |
+| .timer.Clear                       |                                                                                                                                 |                           | clear deactivate jobs      |
