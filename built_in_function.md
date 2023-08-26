@@ -21,34 +21,37 @@ import {"lodash/lo.q"};
 
 Command line options library
 
-| function          | arg                                                            | return type | description                 |
-| ----------------- | -------------------------------------------------------------- | ----------- | --------------------------- |
-| `.cli.SetName`    | string                                                         |             | command line name, for help |
-| `.cli.Parse`      |                                                                | dict        |                             |
-| `.cli.Selection`  | name: sym<br>selections: any list<br>description: string       |             | selection type arg option   |
-| `.cli.String`     | name: sym<br>defaultValue: char\|string<br>description: string |             | string type arg option      |
-| `.cli.Boolean`    | name: sym<br>defaultValue: bool<br>description: string         |             | bool type arg option        |
-| `.cli.Float`      | name: sym<br>defaultValue: float<br>description: string        |             | float type arg option       |
-| `.cli.Long`       | name: sym<br>defaultValue: long<br>description: string         |             | long type arg option        |
-| `.cli.Int`        | name: sym<br>defaultValue: int<br>description: string          |             | int type arg option         |
-| `.cli.Date`       | name: sym<br>defaultValue: date<br>description: string         |             | date type arg option        |
-| `.cli.Datetime`   | name: sym<br>defaultValue: datetime<br>description: string     |             | datetime type arg option    |
-| `.cli.Minute`     | name: sym<br>defaultValue: minute<br>description: string       |             | minute type arg option      |
-| `.cli.Second`     | name: sym<br>defaultValue: second<br>description: string       |             | second type arg option      |
-| `.cli.Time`       | name: sym<br>defaultValue: time<br>description: string         |             | time type arg option        |
-| `.cli.Timestamp`  | name: sym<br>defaultValue: timestamp<br>description: string    |             | timestamp type arg option   |
-| `.cli.Symbol`     | name: sym<br>defaultValue: sym<br>description: string          |             | sym type arg option         |
-| `.cli.Booleans`   | name: sym<br>defaultValue: bools<br>description: string        |             | bools type arg option       |
-| `.cli.Floats`     | name: sym<br>defaultValue: floats<br>description: string       |             | floats type arg option      |
-| `.cli.Longs`      | name: sym<br>defaultValue: longs<br>description: string        |             | longs type arg option       |
-| `.cli.Ints`       | name: sym<br>defaultValue: ints<br>description: string         |             | ints type arg option        |
-| `.cli.Dates`      | name: sym<br>defaultValue: dates<br>description: string        |             | dates type arg option       |
-| `.cli.Datetimes`  | name: sym<br>defaultValue: datetimes<br>description: string    |             | datetimes type arg option   |
-| `.cli.Minutes`    | name: sym<br>defaultValue: minutes<br>description: string      |             | minutes type arg option     |
-| `.cli.Seconds`    | name: sym<br>defaultValue: seconds<br>description: string      |             | seconds type arg option     |
-| `.cli.Times`      | name: sym<br>defaultValue: times<br>description: string        |             | times type arg option       |
-| `.cli.Timestamps` | name: sym<br>defaultValue: timestamps<br>description: string   |             | timestamps type arg option  |
-| `.cli.Symbols`    | name: sym<br>defaultValue: syms<br>description: string         |             | syms type arg option        |
+> options start with k and follows an upper letter, e.g. kOption, are reserved and ignore
+
+| function          | arg                                                            | return type | description                     |
+| ----------------- | -------------------------------------------------------------- | ----------- | ------------------------------- |
+| `.cli.SetName`    | string                                                         |             | command line name, for help     |
+| `.cli.Parse`      |                                                                | dict        | parse options                   |
+| `.cli.Args`       |                                                                | dict        | last parsed argument dictionary |
+| `.cli.Selection`  | name: sym<br>selections: any list<br>description: string       |             | selection type arg option       |
+| `.cli.String`     | name: sym<br>defaultValue: char\|string<br>description: string |             | string type arg option          |
+| `.cli.Boolean`    | name: sym<br>defaultValue: bool<br>description: string         |             | bool type arg option            |
+| `.cli.Float`      | name: sym<br>defaultValue: float<br>description: string        |             | float type arg option           |
+| `.cli.Long`       | name: sym<br>defaultValue: long<br>description: string         |             | long type arg option            |
+| `.cli.Int`        | name: sym<br>defaultValue: int<br>description: string          |             | int type arg option             |
+| `.cli.Date`       | name: sym<br>defaultValue: date<br>description: string         |             | date type arg option            |
+| `.cli.Datetime`   | name: sym<br>defaultValue: datetime<br>description: string     |             | datetime type arg option        |
+| `.cli.Minute`     | name: sym<br>defaultValue: minute<br>description: string       |             | minute type arg option          |
+| `.cli.Second`     | name: sym<br>defaultValue: second<br>description: string       |             | second type arg option          |
+| `.cli.Time`       | name: sym<br>defaultValue: time<br>description: string         |             | time type arg option            |
+| `.cli.Timestamp`  | name: sym<br>defaultValue: timestamp<br>description: string    |             | timestamp type arg option       |
+| `.cli.Symbol`     | name: sym<br>defaultValue: sym<br>description: string          |             | sym type arg option             |
+| `.cli.Booleans`   | name: sym<br>defaultValue: bools<br>description: string        |             | bools type arg option           |
+| `.cli.Floats`     | name: sym<br>defaultValue: floats<br>description: string       |             | floats type arg option          |
+| `.cli.Longs`      | name: sym<br>defaultValue: longs<br>description: string        |             | longs type arg option           |
+| `.cli.Ints`       | name: sym<br>defaultValue: ints<br>description: string         |             | ints type arg option            |
+| `.cli.Dates`      | name: sym<br>defaultValue: dates<br>description: string        |             | dates type arg option           |
+| `.cli.Datetimes`  | name: sym<br>defaultValue: datetimes<br>description: string    |             | datetimes type arg option       |
+| `.cli.Minutes`    | name: sym<br>defaultValue: minutes<br>description: string      |             | minutes type arg option         |
+| `.cli.Seconds`    | name: sym<br>defaultValue: seconds<br>description: string      |             | seconds type arg option         |
+| `.cli.Times`      | name: sym<br>defaultValue: times<br>description: string        |             | times type arg option           |
+| `.cli.Timestamps` | name: sym<br>defaultValue: timestamps<br>description: string   |             | timestamps type arg option      |
+| `.cli.Symbols`    | name: sym<br>defaultValue: syms<br>description: string         |             | syms type arg option            |
 
 ## log
 

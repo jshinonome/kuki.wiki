@@ -112,7 +112,9 @@ only define one for each test file
 useful matcher functions, print differences if not match
 
 - `.kest.ToThrow[functionCall;errorMsg]`
+- `.kest.ToThrowAs[functionalCall;errorPattern]`
 - `.kest.Match[expect;actual]`
+- `.kest.MatchPattern[pattern;actual]`
 - `.kest.MatchTable[expect;actual]`
 - `.kest.MatchDict[expect;actual]`
 

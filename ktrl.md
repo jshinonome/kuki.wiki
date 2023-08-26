@@ -2,6 +2,12 @@
 
 K conTRoL CLI
 
+### Process Variables
+
+- `.ktrl.process.HostAlias` - hostname alias, defined in profile.json
+- `.ktrl.process.Name` - name of process.json
+- `.ktrl.process.Instance` - instance number, as same as port number
+
 ### Configuration
 
 #### Types
