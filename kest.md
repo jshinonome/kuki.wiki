@@ -22,7 +22,7 @@ kest -help
 
 #### pHelp
 
-print system command options help for q process
+print process command options help for process
 
 ```
 kest -pHelp
