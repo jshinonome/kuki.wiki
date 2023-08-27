@@ -17,6 +17,24 @@ import {"../lib/calc.q"};
 import {"lodash/lo.q"};
 ```
 
+## ktrl
+
+k control utilities library
+
+| function                | arg                                                                      | return type       | description                                 |
+| ----------------------- | ------------------------------------------------------------------------ | ----------------- | ------------------------------------------- |
+| `.ktrl.Spawn`           | profile: sym<br>process: sym<br>isDetached: boolean<br>isGlobal: boolean | label as sym      | spawn a ktrl process                        |
+| `.ktrl.Wait`            | profile: sym<br>process: sym<br>isGlobal: boolean                        | exit code as long | spawn and wait til a ktrl process finishing |
+| `.ktrl.MakeNohupLogDir` | path: sym\|null                                                          | null              | make a directory for nohup logs             |
+| `.ktrl.Kill`            | label: sym                                                               | null              | kill a process by label                     |
+| `.ktrl.ForceKill`       | label: sym                                                               | null              | force to kill a process by label            |
+| `.ktrl.KillAttached`    |                                                                          | null              | kill all attached processes                 |
+| `.ktrl.Interrupt`       | label: sym                                                               | null              | interrupt a process by label                |
+| `.ktrl.IsRunning`       | label: sym                                                               | null              | check if a process is running by label      |
+| `.ktrl.GetPid`          | label: sym                                                               | null              | get pid by label                            |
+| `.ktrl.GetPort`         | label: sym                                                               | null              | get port by label                           |
+| `.ktrl.ListInstances`   |                                                                          | null              | list all instances                          |
+
 ## cli
 
 Command line options library
@@ -80,6 +98,7 @@ Path library, sym path starts with `:`
 | `.path.ToHsym`          | path: string\|sym                            | sym path    |                                     |
 | `.path.ToString`        | path: string\|sym                            | string      |                                     |
 | `.path.IsDir`           | path: string\|sym                            | boolean     |                                     |
+| `.path.MkDir`           | path: string\|sym                            | null        |                                     |
 | `.path.IsFile`          | path: string\|sym                            | boolean     |                                     |
 | `.path.Exists`          | path: string\|sym                            | boolean     |                                     |
 | `.path.Remove`          | path: string\|sym                            | boolean     | support removing file only          |

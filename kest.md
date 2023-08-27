@@ -113,6 +113,7 @@ useful matcher functions, print differences if not match
 
 - `.kest.ToThrow[functionCall;errorMsg]`
 - `.kest.ToThrowAs[functionalCall;errorPattern]`
+- `.kest.Assert[assertion]`
 - `.kest.Match[expect;actual]`
 - `.kest.MatchPattern[pattern;actual]`
 - `.kest.MatchTable[expect;actual]`
