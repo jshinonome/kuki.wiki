@@ -119,6 +119,14 @@ kuki -i dummy
 kuki --install dummy@0.0.1
 ```
 
+install all dependencies based on kuki.json file in current folder
+
+```bash
+kuki -i
+# or
+kuki --install
+```
+
 #### global
 
 global mode, work with install
@@ -127,6 +135,18 @@ global mode, work with install
 kuki -g -i dummy
 # or
 kuki --global --install dummy@0.0.1
+```
+
+#### force
+
+force to install packages, work with `install`
+
+```bash
+kuki --force --install dummy@0.0.1
+# or
+kuki --force --install
+# or
+kuki --global --force --install dummy@0.0.1
 ```
 
 #### uninstall
