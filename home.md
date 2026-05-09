@@ -10,4 +10,4 @@
 
 ### Registry Site
 
-`kuki` can publish and install packages from central registry site [kuki.ninja](https://kuki.ninja/)
+`kuki` can publish and install packages from a self-hosted registry site
