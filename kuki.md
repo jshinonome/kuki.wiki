@@ -4,8 +4,6 @@ K Ultimate pacKage Installer
 
 ### Environment Configuration
 
-### Command Options
-
 #### Global
 
 - default kuki path `$HOME/kuki`, use environment variable `KUKIPATH` to overwrite the path
@@ -13,14 +11,48 @@ K Ultimate pacKage Installer
   - `_cache`: directory caches downloaded package files
   - `_profile`: directory for q/k process profile
   - `.index`: index for installed packages
+- use environment variable `KUKIREGISTRY` to set the default registry URL
 
 #### Package
 
 - `kuki.json`: package information and dependencies
+
+  ```json
+  {
+    "name": "my-package",
+    "version": "0.0.1",
+    "description": "",
+    "author": "",
+    "repository": {
+      "type": "git",
+      "url": ""
+    },
+    "type": "q",
+    "dependencies": {},
+    "publishConfig": {
+      "registry": ""
+    }
+  }
+  ```
+
+  - `name`: only allows lower cases(a-z) and hyphen(-), optionally scoped with `@scope/`
+  - `type`: `q`, `k`, or `k9`
+  - `publishConfig.registry`: optional, overrides the default registry for publishing
+
 - `kuki_index.json`: maintains indices of all required packages. For a version conflict:
   - it will use specified version if it is a direct dependency
   - latest version if it is not a direct dependency
-- `.kukiinclude`: extra glob pattern for publishing. in default, kuki only publishes `src/*`, `lib/*`, `kuki.index` and `README.md`
+- `.kukiinclude`: extra glob pattern for publishing
+
+#### Default Publish Glob Patterns
+
+- `kuki.json`
+- `kuki_index.json`
+- `README.md`
+- `cfg/*`
+- `src/*`
+
+use `.kukiinclude` to specify extra patterns for publishing
 
 ### Command Options
 
@@ -34,22 +66,14 @@ kuki -h
 kuki --help
 ```
 
-#### adduser
-
-register an user on the registry, only if registry supports this. If registry doesn't support `adduser`, generate token on the npm artifactory and use `config` to set token
-
-```bash
-kuki -a
-# or
-kuki --adduser
-```
-
 #### login
 
-login to the registry, only if registry supports this. If registry doesn't support `login`, generate token on the npm artifactory and use `config` to set token
+login to the registry
 
 ```bash
 kuki --login
+# login with scope and registry
+kuki --login --scope=@myScope/ --registry=https://npm.pkg.github.com
 ```
 
 #### config
@@ -60,6 +84,8 @@ use format 'field=value', supports registry and token only
 kuki -c registry=https://localhost token=some_token
 # or
 kuki --config registry=https://localhost token=some_token
+# use --scope for scoped configuration
+kuki -c registry=https://npm.pkg.github.com --scope=@myScope/
 ```
 
 #### init
@@ -95,7 +121,7 @@ unpublish all versions or a version of a package from the registry
 ```bash
 # unpublish all versions of dummy
 kuki --unpublish dummy
-# unpublish a version fo dummy
+# unpublish a version of dummy
 kuki --unpublish dummy@0.0.1
 ```
 
@@ -111,12 +137,21 @@ kuki --download dummy@0.0.1
 
 #### install
 
-install a package to the local repo
+install packages to the local repo, supports multiple packages
 
 ```bash
+# install a single package
 kuki -i dummy
-# or
+# install a specific version
 kuki --install dummy@0.0.1
+# install multiple packages
+kuki -i dummy lodash
+# install all missing dependencies from kuki.json
+kuki -i
+# install from a local tarball
+kuki -i ./dummy-0.0.1.tgz
+# force reinstall
+kuki -i dummy --force
 ```
 
 install all dependencies based on kuki.json file in current folder
@@ -151,12 +186,14 @@ kuki --global --force --install dummy@0.0.1
 
 #### uninstall
 
-uninstall a package from current working package
+uninstall packages from current working package, supports multiple packages
 
 ```bash
 kuki -u dummy
 # or
 kuki --uninstall dummy
+# uninstall multiple packages
+kuki -u dummy lodash
 ```
 
 #### version
@@ -179,4 +216,30 @@ search package on the registry
 kuki -s dummy
 # or
 kuki --search dummy
+```
+
+#### -q
+
+print q framework source folder
+
+```bash
+kuki -q
+```
+
+#### --insecure
+
+disable TLS certificate verification for HTTP requests, works with any command
+
+```bash
+kuki -i dummy --insecure
+kuki --publish --insecure
+```
+
+#### --scope
+
+configure for scoped packages, works with config, login, and search
+
+```bash
+kuki --login --scope=@myScope/ --registry=https://npm.pkg.github.com
+kuki -c registry=https://registry.example.com --scope=@myScope/
 ```

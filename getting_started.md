@@ -6,7 +6,6 @@ System Requirements:
 
 - macOS >=13, Linux
 - Python >= 3.7
-- make >= 4.3 (manual installation required)
 
 #### Automatic Installation
 
@@ -20,14 +19,19 @@ pip install kuki
 
 Clone the repo, install dependencies and `kuki`
 
-```
+```bash
 git clone https://github.com/jshinonome/kuki.git
 
 cd kuki
 
 pip install -r requirements.txt
 
-make install
+# using Taskfile
+task install
+
+# or manually
+python setup.py bdist_wheel
+pip install dist/*.whl --force-reinstall --no-deps
 ```
 
 ### Publish First Package
@@ -39,7 +43,7 @@ mkdir first-package
 cd first-package
 ```
 
-2. initialize kuki package, input package name, description, author, git repo url and package type
+2. initialize kuki package, input package name, description, author, git repo url and package type(`q`, `k`, `k9`)
 
 ```
 kuki --init
@@ -56,7 +60,10 @@ package type: (q)
   "version": "0.0.1",
   "description": "my first package",
   "author": "Saitama",
-  "git": "https://github.com/saitama/first-package",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saitama/first-package"
+  },
   "type": "q",
   "dependencies": {}
 }
@@ -69,6 +76,7 @@ Is this OK? (YES/no)
 tree
 .
 ├── kuki.json
+├── kuki_index.json
 ├── README.md
 └── src
 
@@ -81,17 +89,15 @@ cat > src/util.q
 .firstPackage:"hello kuki!";
 ```
 
-5. create an account for publishing package from the sign up web page, and verify your email address
+5. login to the registry
 
 ```
-kuki --adduser
-
-2023-08-14 10:04:19 INFO: Create your account at:
-2023-08-14 10:04:19 INFO: https://kuki.auth.ap-southeast-2.amazoncognito.com/signup?client_id=6r51ebpp6o14ecqsv8mvn2o160&response_type=code&scope=aws.cognito.signin.user.admin&redirect_uri=https%3A%2F%2Fkuki.ninja
-Press ENTER to open in the browser
+kuki --login
+Username: Saitama
+Password: ****
 ```
 
-5. publish first-package
+6. publish first-package
 
 ```
 kuki --publish
@@ -112,11 +118,12 @@ kuki --publish
 #### Default Publish Glob Patterns
 
 - `kuki.json`
+- `kuki_index.json`
 - `README.md`
 - `cfg/*`
 - `src/*`
 
-use `.kukiinclude` to specified extra patterns for publishing
+use `.kukiinclude` to specify extra patterns for publishing
 
 ### Install Dependency Package
 
@@ -164,7 +171,7 @@ kest
 1. go to first-package directory, create a local profile, refer to [ktrl](./ktrl.md) for details
 
 ```bash
-ktrl --config --profile q4.0
+ktrl -c --profile q4.0
 ```
 
 ```
@@ -172,6 +179,7 @@ binary (q):
 binaryHome ():
 binaryType (q):
 envPath ():
+hostAlias ():
 licenseDir ():
 2023-07-22 13:58:42 INFO: About to write to ktrl/profile/q4.0.profile.json
 2023-07-22 13:58:42 INFO:
@@ -180,7 +188,8 @@ licenseDir ():
   "binary": "q",
   "binaryType": "q",
   "binaryHome": "",
-  "licenseDir": ""
+  "licenseDir": "",
+  "hostAlias": ""
 }
 Is this OK? (YES/no)
 ```
@@ -188,7 +197,7 @@ Is this OK? (YES/no)
 2. create a local process, no need src for the `file`
 
 ```bash
-ktrl --config --profile main
+ktrl -c --process main
 ```
 
 ```
@@ -198,7 +207,7 @@ file (): main.q
 2023-07-22 14:32:27 INFO: About to write to ktrl/process/main.process.json
 2023-07-22 14:32:27 INFO:
 {
-  "file": "lodash.q",
+  "file": "main.q",
   "dbPath": "",
   "args": []
 }
@@ -210,7 +219,7 @@ Is this OK? (YES/no)
 3. start an instance using created profile and process configurations
 
 ```bash
-ktrl --start --profile q4.0 --process main
+ktrl -s --profile q4.0 --process main
 ```
 
 ### Start PROD Process
@@ -224,7 +233,7 @@ kuki --global --install lodash
 2. create a global profile
 
 ```bash
-ktrl --global --config --profile q4.0
+ktrl --global -c --profile q4.0
 ```
 
 ```
@@ -232,6 +241,7 @@ binary (q):
 binaryHome ():
 binaryType (q):
 envPath ():
+hostAlias ():
 licenseDir ():
 2023-07-22 14:43:36 INFO: About to write to /home/jshinonome/kuki/_profile/q4.0.profile.json
 2023-07-22 14:43:36 INFO:
@@ -240,7 +250,8 @@ licenseDir ():
   "binary": "q",
   "binaryType": "q",
   "binaryHome": "",
-  "licenseDir": ""
+  "licenseDir": "",
+  "hostAlias": ""
 }
 Is this OK? (YES/no)
 ```
@@ -248,7 +259,7 @@ Is this OK? (YES/no)
 3. create a global process
 
 ```bash
-ktrl --global --config --process lodash
+ktrl --global -c --process lodash
 ```
 
 ```
@@ -276,5 +287,5 @@ Is this OK? (YES/no)
 4. start the process
 
 ```bash
-ktrl --start --global --profile q4.0 --process lodash
+ktrl -s --global --profile q4.0 --process lodash
 ```

@@ -11,7 +11,7 @@ https://github.com/githubUsername/a-kuki-pkg-name
 - set `Expiration`
 - check `write:packages`
 
-click `Generate token`, and copy the token `github_pat****` and use it as Password to login
+click `Generate token`, and copy the token `ghp_***` and use it as Password to login
 
 ### Login
 
@@ -25,7 +25,7 @@ Password: ghp_***
 
 ### Create a Private kuki Package
 
-:warning: Must use the github acocunt name as the scope prefix(@github-name)
+:warning: Must use the github account name as the scope prefix(@github-name)
 
 ```
 kuki --init

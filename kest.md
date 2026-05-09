@@ -2,11 +2,37 @@
 
 K tEST cli
 
-kest finds test files match pattern `*.test.q` in `test` folder
+kest finds test files match pattern `*test.q` in `test` folder
 
 ### Environment Configuration
 
 `kest.json` test process and environment configuration for the workspace
+
+```json
+{
+  "process": {
+    "console_size": [25, 80],
+    "error_traps": "none",
+    "garbage_collection": "deferred",
+    "memory_limit": 0,
+    "offset_time": 0,
+    "port": 31800,
+    "precision": 7,
+    "quiet": false,
+    "threads": 0,
+    "timeout": 0,
+    "timer_period": 0,
+    "tls": "plain"
+  },
+  "profile": {
+    "envPath": "",
+    "binary": "q",
+    "binaryType": "q",
+    "binaryHome": "",
+    "licenseDir": ""
+  }
+}
+```
 
 ### Command Options
 
@@ -46,7 +72,7 @@ kest -init
 
 #### testRoot
 
-directory that kest use to search for test files in
+directory that kest use to search for test files in, default is `test`
 
 ```
 kest -testRoot testDir
@@ -112,7 +138,7 @@ only define one for each test file
 useful matcher functions, print differences if not match
 
 - `.kest.ToThrow[functionCall;errorMsg]`
-- `.kest.ToThrowAs[functionalCall;errorPattern]`
+- `.kest.ToThrowAs[functionCall;errorPattern]`
 - `.kest.Assert[assertion]`
 - `.kest.Match[expect;actual]`
 - `.kest.MatchPattern[pattern;actual]`
@@ -122,7 +148,11 @@ useful matcher functions, print differences if not match
 .e.g
 
 ```q
-.kest.Test["is Saturday";{
+.kest.Test["throw type error";{
   .kest.ToThrow[({x+y};1;`a);"type"]
+ }];
+
+.kest.Test["match pattern";{
+  .kest.MatchPattern["hello*";"hello kuki!"]
  }];
 ```

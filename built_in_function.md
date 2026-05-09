@@ -30,21 +30,21 @@ k control utilities library
 | `.ktrl.ForceKill`       | label: sym                                                               | null              | force to kill a process by label            |
 | `.ktrl.KillAttached`    |                                                                          | null              | kill all attached processes                 |
 | `.ktrl.Interrupt`       | label: sym                                                               | null              | interrupt a process by label                |
-| `.ktrl.IsRunning`       | label: sym                                                               | null              | check if a process is running by label      |
-| `.ktrl.GetPid`          | label: sym                                                               | null              | get pid by label                            |
-| `.ktrl.GetPort`         | label: sym                                                               | null              | get port by label                           |
-| `.ktrl.ListInstances`   |                                                                          | null              | list all instances                          |
+| `.ktrl.IsRunning`       | label: sym                                                               | boolean           | check if a process is running by label      |
+| `.ktrl.GetPid`          | label: sym                                                               | long              | get pid by label                            |
+| `.ktrl.GetPort`         | label: sym                                                               | long              | get port by label                           |
+| `.ktrl.ListInstances`   |                                                                          | table             | list all instances                          |
 
 ## cli
 
 Command line options library
 
-> options start with k and follows an upper letter, e.g. kOption, are reserved and ignore
+> options start with k and follows an upper letter, e.g. kOption, are reserved and ignored
 
 | function          | arg                                                            | return type | description                     |
 | ----------------- | -------------------------------------------------------------- | ----------- | ------------------------------- |
 | `.cli.SetName`    | string                                                         |             | command line name, for help     |
-| `.cli.Parse`      |                                                                | dict        | parse options                   |
+| `.cli.Parse`      | skipHelp: boolean (optional)                                   | dict        | parse options                   |
 | `.cli.Args`       |                                                                | dict        | last parsed argument dictionary |
 | `.cli.Selection`  | name: sym<br>selections: any list<br>description: string       |             | selection type arg option       |
 | `.cli.String`     | name: sym<br>defaultValue: char\|string<br>description: string |             | string type arg option          |
@@ -109,6 +109,14 @@ Path library, sym path starts with `:`
 | `.path.GetRealPath`     | path: string\|sym                            | sym path    | use Linux command `realpath`        |
 | `.path.JoinPath`        | path: string\|sym<br>subPaths: strings\|syms | sym path    |                                     |
 | `.path.GetRelativePath` | pathFunc: function                           | sym path    | pathFunc format `{"relative/path"}` |
+
+## kuki
+
+Kuki utility library
+
+| function        | arg          | description              |
+| --------------- | ------------ | ------------------------ |
+| `.kuki.SetPath` | path: string | set the import base path |
 
 ## timer
 

@@ -18,6 +18,7 @@ K conTRoL CLI
   - binaryType: q, k, k9
   - binaryHome: QHOME path for q
   - licenseDir: QLIC for q
+  - hostAlias: hostname alias, loaded as `.ktrl.process.HostAlias`
 - [name].process.json
   - package: name
   - version: version
@@ -29,13 +30,15 @@ K conTRoL CLI
 
 - :construction: mongodb: stored in MongoDB
 - global: `[KUKIPATH]/_profile`
-- workspace: `[WORKSPACE]/profile`
+- workspace: `[WORKSPACE]/ktrl/profile`
 
 #### Process Locations
 
 - :construction: mongodb: stored in MongoDB
 - global: `[KUKIPATH]/_process`
-- workspace: `[WORKSPACE]/process`
+- workspace: `[WORKSPACE]/ktrl/process`
+
+:notebook: In local mode, if a profile is not found in the workspace, ktrl falls back to the global profile directory.
 
 ### Command Options
 
@@ -43,45 +46,64 @@ K conTRoL CLI
 
 Create or update a profile `profile_name.profile.json`
 
-`ktrl --config [--global] --profile profile_name`
+`ktrl -c [--global] --profile profile_name`
 
 Create or update a process `process_name.process.json`
 
-`ktrl --config [--global] --process process_name`
+`ktrl -c [--global] --process process_name`
 
 #### list
 
 list profiles
 
-`ktrl --list [--global] profile`
+`ktrl -l [--global] profile`
 
 list processes
 
-`ktrl --list [--global] process`
+`ktrl -l [--global] process`
 
 #### start
 
 start an instance uses specified profile name and specified process name
 
-`ktrl --start [--global] [--debug] --profile profile_name --process process_name`
+`ktrl -s [--global] --profile profile_name --process process_name`
+
+#### --debug
+
+start in debug mode
+
+`ktrl -s --profile profile_name --process process_name --debug`
+
+#### --kargs
+
+overwrite process arguments
+
+`ktrl -s --profile profile_name --process process_name --kargs "-q -g 1"`
+
+#### --label
+
+internal usage, attached to process with a prefix `ktrl-`
+
+`ktrl -s --profile profile_name --process process_name --label my_label`
 
 ### Default
 
 #### Profile
 
-```
+```json
 {
   "envPath": "",
   "binary": "q",
   "binaryType": "q",
   "binaryHome": "",
   "licenseDir": "",
+  "hostAlias": ""
 }
 ```
 
 #### Process
 
-```
+```json
 {
   "package": "",
   "version": "",
@@ -93,15 +115,15 @@ start an instance uses specified profile name and specified process name
   "garbage_collection": "deferred",
   "memory_limit": 0,
   "offset_time": 0,
-  "port": 31800,
+  "port": "0W",
   "precision": 7,
-  "quiet": False,
+  "quiet": false,
   "threads": 0,
   "timeout": 0,
   "timer_period": 0,
   "disable_system_cmd": 0,
   "replicate": "",
   "tls": "plain",
-  "blocked": False,
+  "blocked": false
 }
 ```
